@@ -333,6 +333,56 @@ function spark(ctx: CanvasRenderingContext2D, L: number, c: string[]) {
   ctx.fill();
 }
 
+/**
+ * A lightning bolt, for the electrical department. Seven points, centred.
+ */
+function bolt(ctx: CanvasRenderingContext2D, L: number, c: string[]) {
+  const ink = c[0] ?? "#f7c928";
+  const h = L * 0.5;
+  const w = L * 0.3;
+  ctx.fillStyle = ink;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.25, -h);
+  ctx.lineTo(-w, h * 0.1);
+  ctx.lineTo(-w * 0.1, h * 0.1);
+  ctx.lineTo(-w * 0.35, h);
+  ctx.lineTo(w, -h * 0.2);
+  ctx.lineTo(w * 0.1, -h * 0.2);
+  ctx.closePath();
+  ctx.fill();
+}
+
+/**
+ * A small closed book seen from the front: cover, a strip of pages down the
+ * right edge, and a darker spine. For RIMS, which is a library of research.
+ */
+function book(ctx: CanvasRenderingContext2D, L: number, c: string[]) {
+  const [cover = "#ffb84d", pages = "#f4efe3", spine = "#c98418"] = c;
+  const w = L * 0.72;
+  const h = L;
+  const x = -w / 2;
+  const y = -h / 2;
+  const r = L * 0.08;
+
+  ctx.fillStyle = pages;
+  ctx.beginPath();
+  ctx.roundRect(x + w * 0.06, y + h * 0.05, w, h * 0.92, r);
+  ctx.fill();
+
+  ctx.fillStyle = cover;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w * 0.94, h, r);
+  ctx.fill();
+
+  ctx.fillStyle = spine;
+  ctx.fillRect(x, y, w * 0.16, h);
+
+  // A title bar, so it reads as a book and not a card.
+  ctx.fillStyle = pages;
+  ctx.fillRect(x + w * 0.34, y + h * 0.26, w * 0.44, h * 0.08);
+  ctx.fillRect(x + w * 0.34, y + h * 0.42, w * 0.3, h * 0.06);
+}
+
 /** Draws one drift shape, centred on the current origin. */
 export function drawShape(
   ctx: CanvasRenderingContext2D,
@@ -348,5 +398,7 @@ export function drawShape(
   else if (kind === "cap") cap(ctx, size, colors);
   else if (kind === "pokeball") pokeball(ctx, size, colors);
   else if (kind === "spark") spark(ctx, size, colors);
+  else if (kind === "bolt") bolt(ctx, size, colors);
+  else if (kind === "book") book(ctx, size, colors);
   else headphones(ctx, size, colors);
 }

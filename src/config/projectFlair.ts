@@ -27,7 +27,9 @@ export type DriftKind =
   | "headphones"
   | "cap"
   | "pokeball"
-  | "spark";
+  | "spark"
+  | "bolt"
+  | "book";
 
 export interface DriftField {
   /** Desktop count. */
@@ -45,6 +47,8 @@ export interface DriftField {
    *   headphones  [ink]
  *   pokeball    [top, bottom, band]
  *   spark       [ink]
+ *   bolt        [ink]
+ *   book        [cover, pages, spine]
    */
   mix: { kind: DriftKind; weight: number; colors: string[] }[];
   /** Size in px, roughly the widest dimension. */
@@ -246,6 +250,80 @@ export const PROJECT_FLAIR: Record<string, ProjectFlair> = {
         bobSpeed: [0.07, 0.2],
         spin: [-0.09, 0.09],
         opacity: [0.24, 0.5],
+      },
+    },
+  },
+
+  /**
+   * RIMS — amber bolts and blue sparks rising through the page like current
+   * through a panel, and one cat curled on the switchgear. Rising, not falling, as with
+   * Dexovo's spheres: charge goes up.
+   */
+  RIMS: {
+    drift: {
+      count: 14,
+      mobileCount: 6,
+      mix: [
+        { kind: "bolt", weight: 3, colors: ["#ffb84d"] },
+        { kind: "spark", weight: 2, colors: ["#6f93e6"] },
+      ],
+      size: [16, 38],
+      speed: [-28, -10],
+      sway: [12, 44],
+      swaySpeed: [0.04, 0.12],
+      spin: [-0.06, 0.06],
+      opacity: [0.08, 0.2],
+    },
+    cats: [
+      {
+        perch: "title",
+        pose: "sitting",
+        size: 44,
+        delay: 0.4,
+        color: "#1d2c52",
+        label: "",
+      },
+    ],
+
+    row: {
+      /**
+       * The row in the app's own palette: the near-black navy shell, lifting to
+       * a deeper blue on the right, with the amber of its wordmark as the trim.
+       */
+      panel:
+        "linear-gradient(104deg, rgba(3, 6, 15, 0.97) 0%, rgba(6, 11, 27, 0.96) 48%, rgba(20, 39, 94, 0.94) 100%)",
+      border: "rgba(255, 184, 77, 0.45)",
+      borderHover: "rgba(255, 184, 77, 0.95)",
+      glow: "rgba(111, 147, 230, 0.55)",
+      ink: "#f3f6fd",
+      inkSoft: "rgba(214, 222, 242, 0.86)",
+      badgeBg: "#ffb84d",
+      badgeInk: "#1c1200",
+      trim: "rgba(255, 184, 77, 0.42)",
+      brandTitle: true,
+      /** Small books drifting through the row: it is a library of research. */
+      drift: {
+        count: 12,
+        mobileCount: 6,
+        mix: [
+          {
+            kind: "book",
+            weight: 4,
+            colors: ["#ffb84d", "#f4efe3", "#c98418"],
+          },
+          {
+            kind: "book",
+            weight: 3,
+            colors: ["#6f93e6", "#e9edf7", "#3d5fb3"],
+          },
+          { kind: "spark", weight: 1, colors: ["#ffe2a8"] },
+        ],
+        size: [12, 22],
+        speed: [-13, 14],
+        bob: [3, 9],
+        bobSpeed: [0.07, 0.2],
+        spin: [-0.07, 0.07],
+        opacity: [0.28, 0.55],
       },
     },
   },

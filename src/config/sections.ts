@@ -95,7 +95,7 @@ export const sectionById = (id: string | null) =>
  */
 export const FORGE = {
   /** Order the projects appear in. Titles must match portfolio.ts exactly. */
-  order: ["COGMU", "Crustfolio", "FUTURX", "DEXOVO"] as string[],
+  order: ["DEXOVO", "RIMS", "FUTURX", "COGMU", "Crustfolio"] as string[],
 
   /**
    * Competition wins to show on a project's card, by project title →
@@ -111,7 +111,8 @@ export const FORGE = {
 
   /** Shown under the page title. */
   intro:
-    "Four things built end to end: a music-recognition app, an award-winning " +
-    "interactive portfolio, a college-finder, and a five-tool Pokédex running " +
-    "on live data.",
+    "Five things built end to end: a five-tool Pokédex running on live data, " +
+    "a research management system for a university department, a " +
+    "college-finder, a music-recognition app, and an award-winning " +
+    "interactive portfolio.",
 } as const;

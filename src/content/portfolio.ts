@@ -441,7 +441,22 @@ export const armory = {
       heading: "Build & Code",
       note: "The engineering side",
       icon: "code",
-      items: ["Frontend Development", "Backend Development", "C/C++"],
+      items: [
+        "HTML & CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "PostgreSQL (Supabase)",
+        "Prisma",
+        "REST APIs",
+        "Role-based Auth",
+        "Cron Jobs",
+        "Data Visualization (Recharts)",
+        "Excel Import & Export",
+        "C/C++",
+      ],
     },
     {
       /*
@@ -565,24 +580,25 @@ export const origins = {
     items: [
       {
         org: "Vyadh Design Studio",
-        role: "UI/UX Designer · Internship",
+        role: "Front-End Developer · Internship",
         period: "Sep 2025 – Jan 2026",
         place: "Bengaluru (Remote)",
         body:
-          "My first internship, where I got hands-on with real UI/UX design " +
-          "work.",
+          "Built front-end for client websites, including architecture and " +
+          "other design-led practices, turning designs into working sites.",
       },
       {
         org: "Studio Eclora",
-        role: "UI/UX Designer",
-        period: "Jan 2026 – May 2026",
+        role: "UI/UX Designer · Full-time",
+        period: "Feb 2026 – Apr 2026",
         body:
-          "Designing user-centered interfaces and digital experiences for " +
-          "clients.",
+          "Designed and built portfolio websites for architecture clients, " +
+          "translating each practice's work into a tailored online " +
+          "experience.",
       },
       {
         org: "VRtam Studios",
-        role: "UI/UX Developer · Internship",
+        role: "UI/UX Developer · Full-time",
         period: "Jun 2026 – Present",
         place: "Bengaluru (Remote)",
         body:
@@ -709,11 +725,11 @@ export const about =
 export const experience: ExperienceItem[] = [
   {
     company: "Vyadh Design Studio",
-    role: "UI/UX Designer, core member",
-    dates: "", // TODO: not on the résumé
-    location: "", // TODO: not on the résumé
+    role: "Front-End Developer, Intern",
+    dates: "09/2025 – 01/2026",
+    location: "Bengaluru (Remote)",
     highlights: [
-      "Core member of Vyadh Design Studio, a design studio startup, working as a UI/UX Designer.",
+      "Built front-end for client websites, including architecture and other design-led practices, turning designs into working sites.",
     ],
   },
   {
@@ -1651,6 +1667,116 @@ export const projects: Project[] = [
         "https://www.figma.com/proto/w26zpVzyOPu6vkH7j7Rj7a/crustfolio?node-id=1-26&p=f&t=LjWVxholR1OhLqp6-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A26&show-proto-sidebar=1",
     },
   },
+  {
+    title: "RIMS",
+    thumbnail: "/images/projects/rims/admin-dashboard.jpg",
+    gallery: [
+      {
+        src: "/images/projects/rims/admin-chart.jpg",
+        alt: "The admin dashboard: department-wide totals for publications, patents, funded projects, contributors and citations, with a citations-by-year chart",
+      },
+      {
+        src: "/images/projects/rims/publications-filters.jpg",
+        alt: "The publications page: totals by type, a search box, and filters for year, month, type, quartile, collaboration and indexing",
+      },
+      {
+        src: "/images/projects/rims/funded-projects.jpg",
+        alt: "The funded projects page: totals, granted and pending counts, total budget, and import, template and export buttons",
+      },
+      {
+        src: "/images/projects/rims/faculty-dashboard.jpg",
+        alt: "A faculty member's own dashboard: their publications, patents, funded projects and citations at a glance",
+      },
+      {
+        src: "/images/projects/rims/quick-actions.jpg",
+        alt: "Quick actions on the faculty dashboard: add a publication, patent or funded project, or download a résumé",
+      },
+      {
+        src: "/images/projects/rims/add-publication.jpg",
+        alt: "The add-publication form, with title, authors, venue, year, DOI and URL fields",
+      },
+      {
+        src: "/images/projects/rims/add-publication-2.jpg",
+        alt: "The rest of the add-publication form: volume, issue, pages, impact factor, quartile rank, collaboration type and where it is indexed",
+      },
+    ],
+    hook: "One system for a department's research.",
+    description:
+      "A Research Information Management System for the EEE department: faculty record their publications, patents and funded projects, and admins review the whole department on a dashboard. Role-based, with bulk Excel import and export, a nightly citation sync from Scopus, and one-click faculty résumé export to Word.",
+    overview:
+      "A full-stack portal that replaces scattered spreadsheets with one place for a department's publications, patents and funded projects.",
+    brief:
+      "An academic department produces a steady stream of research: papers, patents and funded proposals. It was recorded in separate Excel sheets and compiled by hand whenever someone needed a department-wide view or a faculty member needed a formatted résumé. Build one system that both faculty and admins can trust.",
+    challenge: [
+      {
+        label: "Two users, two jobs",
+        body:
+          "Faculty need to record their own work quickly. Admins need the whole department: filter, import and export in bulk, and review dashboards.",
+      },
+      {
+        label: "Forms that match reality",
+        body:
+          "A funded project has no start or end date until it is granted, and a patent moves from filed to published to granted. The forms had to follow those real states instead of demanding fields that do not exist yet.",
+      },
+      {
+        label: "Citation data that goes stale",
+        body:
+          "Citation counts come from the Scopus API, which rate-limits aggressively while the app runs on a free serverless plan.",
+      },
+    ],
+    process: [
+      {
+        phase: "Model the data",
+        body:
+          "One department, many faculty, and three record types (publications, patents, funded projects) all linked back to a faculty member and indexed by faculty, year and type.",
+      },
+      {
+        phase: "Make the data trustworthy",
+        body:
+          "Adding a publication with the same title and year stops and asks, and lets the user save anyway if it is genuinely different. DOIs are unique. Every date is shown as DD/MM/YYYY through one formatter, and Excel import reads dates safely in either order.",
+      },
+      {
+        phase: "Bulk import without friction",
+        body:
+          "Excel import auto-provisions faculty records from templates. When someone signs up later, their account merges into the placeholder record.",
+      },
+      {
+        phase: "Count the department correctly",
+        body:
+          "The department H-index and i10-index are computed over the pooled citation counts of every publication, because summing each faculty member's own H-index is not a meaningful statistic.",
+      },
+      {
+        phase: "Keep citations fresh",
+        body:
+          "A nightly cron job processes a rotating batch of 24 publications, least recently tried first, at capped concurrency. A publication Scopus can never resolve still advances the cursor so it cannot block the queue, and the cursor is separate from the edit timestamp so a faculty edit does not reorder it. I later found the rotation could deadlock on ties and fixed it with an ID tie-break.",
+      },
+    ],
+    approach:
+      "Treat it as an internal tool where trust matters more than polish: forms that follow real states, warnings before duplicates, and numbers that are computed the right way.",
+    focusAreas: [
+      "Role-based faculty and admin dashboards",
+      "Bulk Excel import and export",
+      "Nightly Scopus citation sync",
+      "Faculty résumé export to Word",
+      "Sign-up, password reset and role-based redirects",
+    ],
+    outcome:
+      "A working system with 3 record types and 2 roles, built in about six weeks and roughly 11,000 lines of code. It is in everyday use: around 30 professors in the EEE department record their work in it, and the HOD uses it to monitor the department. It holds faculty records, so there is no public link.",
+    credit: "EEE Department, Dayananda Sagar College of Engineering",
+    role:
+      "Designed and built the whole system, front to back: data model, forms, dashboards, import and export, and the citation sync.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL (Supabase)",
+      "Tailwind CSS",
+      "Recharts",
+    ],
+    impact:
+      "At the time of writing it holds 328 publications, 80 patents and 27 funded projects from the department's faculty. Around 30 professors use it, and the HOD uses it to monitor the department.",
+    confidential: true,
+  },
 ];
 
 // ── SKILLS ─────────────────────────────────────────────────────────────────
@@ -1690,7 +1816,7 @@ export const education: EducationItem[] = [
     school: "Dayananda Sagar College of Engineering",
     degree: "Bachelor of Engineering in Electrical and Electronics Engineering",
     dates: "2023 – 2027",
-    note: "CGPA 7.45",
+    note: "CGPA 8.00",
   },
 ];
 

@@ -41,9 +41,12 @@ const SPY_OFFSET = 28;
 export function CaseNav({
   project,
   onBack,
+  backLabel = "The Forge",
 }: {
   project: Project;
   onBack: () => void;
+  /** What the back button names. The map site's hub is "The Forge". */
+  backLabel?: string;
 }) {
   const tabs = sectionsFor(project);
   const navRef = useRef<HTMLElement>(null);
@@ -159,7 +162,7 @@ export function CaseNav({
       <div className="cs-nav-bar">
         <button type="button" className="cs-nav-back" onClick={onBack}>
           <span aria-hidden="true">←</span>
-          <span className="cs-nav-back-text">The Forge</span>
+          <span className="cs-nav-back-text">{backLabel}</span>
         </button>
 
         {/*

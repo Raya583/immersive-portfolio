@@ -1657,6 +1657,40 @@ body {
   outline-offset: 3px;
 }
 
+/* "View my work": the same pill, mirrored to the opposite corner. */
+.skip-intro--work {
+  right: auto;
+  left: clamp(1.1rem, 3vw, 2.4rem);
+  opacity: 0.7;
+}
+
+.skip-intro--work:hover,
+.skip-intro--work:focus-visible {
+  transform: translateX(-2px);
+}
+
+/* On the finished map the same pill sits bottom-centre, and is easy to read. */
+.quick-work-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: clamp(1.1rem, 3.5vh, 2.2rem);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.skip-intro--inline {
+  position: static;
+  opacity: 0.85;
+  pointer-events: auto;
+}
+
+.skip-intro--inline:hover,
+.skip-intro--inline:focus-visible {
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skip-intro {
     transition-duration: 1ms;

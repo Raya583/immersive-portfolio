@@ -156,6 +156,43 @@ export const PROJECT_THEMES: Record<string, ProjectTheme> = {
   },
 
   /**
+   * RIMS — the app's own palette: a near-black navy ground with an amber
+   * highlight (its "RIMS" wordmark and links), set in a serif like the app.
+   * Dark, so surfaces sit lighter than the page. Amber clears 10:1 on navy.
+   */
+  RIMS: {
+    bg: "#060b1b",
+    bgDeep: "#03060f",
+    surface: "#0f1a33",
+    surfaceAlt: "rgba(15, 26, 51, 0.6)",
+
+    ink: "#e9edf7",
+    inkSoft: "rgba(214, 222, 242, 0.8)",
+    inkFaint: "rgba(160, 174, 210, 0.64)",
+    headingInk: "#f6f8fd",
+
+    accent: "#ffb84d",
+    accentSoft: "rgba(255, 184, 77, 0.15)",
+    accentInk: "#1c1200",
+    accent2: "#6f93e6",
+    accent2Soft: "rgba(111, 147, 230, 0.18)",
+
+    line: "#1d2c52",
+    lineStrong: "rgba(160, 174, 210, 0.4)",
+
+    headingFont: "var(--font-playfair), Georgia, serif",
+    bodyFont: "var(--font-inter), system-ui, sans-serif",
+    headingTracking: "-0.01em",
+    headingWeight: "700",
+
+    radius: "12px",
+    shadow:
+      "0 1px 2px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.4)",
+    shadowLift:
+      "0 2px 6px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.5), 0 30px 70px rgba(0,0,0,.55)",
+  },
+
+  /**
    * FUTURX — an ed-tech platform, and the strongest project here. Deep indigo
    * with a vibrant purple doing the work, matching the neon of its own hero
    * shot; Inter throughout, because a product people have to trust with a

@@ -428,6 +428,23 @@ export default function Home() {
     }, TRANSITION.openMs + TRANSITION.holdMs + TRANSITION.closeMs);
   }, [mapPhase, schedule]);
 
+  /**
+   * ── VIEW MY WORK ──────────────────────────────────────────────────────────
+   * The fast path for anyone short on time — a recruiter, say. Skips whatever
+   * is left of the opening (if it is still playing) and goes straight into THE
+   * FORGE, where the projects and case studies are.
+   *
+   * The open is scheduled a beat AFTER the skip, not called alongside it: the
+   * skip mounts the map, and `openSection` only works from a map that is
+   * already on screen. `openRef` always holds the freshest copy, for the same
+   * reason it does in the travel path above.
+   */
+  const viewWork = useCallback(() => {
+    if (mapPhase !== "map") return;
+    if (cinematic === "playing") skipIntro();
+    schedule(() => openRef.current("projects"), 450);
+  }, [mapPhase, cinematic, skipIntro, schedule]);
+
   /** Leave this island and open another one, wipes and all. */
   const travelTo = useCallback(
     (id: string) => {
@@ -674,6 +691,40 @@ export default function Home() {
         >
           Skip intro <span aria-hidden="true">→</span>
         </button>
+      )}
+
+      {/* The fast path, opposite corner to Skip: straight to the work. */}
+      {showSkip && (
+        <button
+          type="button"
+          className="skip-intro skip-intro--work font-hylia"
+          onClick={(event) => {
+            event.stopPropagation();
+            viewWork();
+          }}
+        >
+          View my work <span aria-hidden="true">→</span>
+        </button>
+      )}
+
+      {/*
+        Once the map is up it stays on offer, bottom-centre and clearly legible.
+        Anyone who does not want to explore five islands should never have to
+        guess that the work is behind one of them.
+      */}
+      {!showSkip && outro === "gone" && islandsOut && mapPhase === "map" && (
+        <div className="quick-work-bar">
+          <button
+            type="button"
+            className="skip-intro skip-intro--inline font-hylia"
+            onClick={(event) => {
+              event.stopPropagation();
+              viewWork();
+            }}
+          >
+            View my work &amp; case studies <span aria-hidden="true">→</span>
+          </button>
+        </div>
       )}
 
       {/*

@@ -291,12 +291,14 @@ const writeUp = (project: Project) =>
     Boolean(s.body && s.body.trim()),
   );
 
-function CaseStudy({
+export function CaseStudy({
   project,
   onBack,
+  backLabel,
 }: {
   project: Project;
   onBack: () => void;
+  backLabel?: string;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const creds = credentialsFor(project.title);
@@ -349,7 +351,7 @@ function CaseStudy({
         is no longer a separate one here — on a page this long a single button
         at the very top is exactly the thing that made leaving hard.
       */}
-      <CaseNav project={project} onBack={onBack} />
+      <CaseNav project={project} onBack={onBack} backLabel={backLabel} />
 
       {/* ── Masthead ─────────────────────────────────────────────────────── */}
       <header className="cs-head" id={CASE_IDS.top}>
